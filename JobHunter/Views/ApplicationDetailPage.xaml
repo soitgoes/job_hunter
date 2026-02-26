@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JobHunter.Views.ApplicationDetailPage"
+             x:DataType="viewmodels:ApplicationDetailViewModel"
+             xmlns:viewmodels="clr-namespace:JobHunter.ViewModels"
+             xmlns:models="clr-namespace:JobHunter.Core.Models;assembly=JobHunter.Core"
+             Title="Application">
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="16">
+        <Frame Grid.Row="0" Padding="12" Margin="0,0,0,8">
+            <VerticalStackLayout>
+                <Label Text="{Binding Application.JobTitle}" FontAttributes="Bold" />
+                <Label Text="{Binding Application.JobUrl}" FontSize="Small" />
+                <Label IsVisible="{Binding Application.HasOffer}" Text="{Binding Application.OfferSalary, StringFormat='Offer: {0:N0}'}" TextColor="Green" />
+            </VerticalStackLayout>
+        </Frame>
+        <HorizontalStackLayout Grid.Row="1" Spacing="8" Margin="0,0,0,8">
+            <Entry Text="{Binding NewNote}" Placeholder="Note..." HorizontalOptions="FillAndExpand" />
+            <Button Text="Add Outbound" Command="{Binding AddCommunicationCommand}" CommandParameter="Outbound" />
+            <Button Text="Add Inbound" Command="{Binding AddCommunicationCommand}" CommandParameter="Inbound" />
+        </HorizontalStackLayout>
+        <HorizontalStackLayout Grid.Row="2" Spacing="8" Margin="0,0,0,8" IsVisible="{Binding HasOffer, Converter={StaticResource InvertedBool}}">
+            <Entry Text="{Binding OfferSalaryText}" Placeholder="Salary" WidthRequest="100" Keyboard="Numeric" />
+            <Button Text="Flag as offer" Command="{Binding FlagOfferCommand}" />
+        </HorizontalStackLayout>
+        <HorizontalStackLayout Grid.Row="2" Spacing="8" Margin="0,0,0,8" IsVisible="{Binding HasOffer}">
+            <Button Text="Remove offer flag" Command="{Binding UnflagOfferCommand}" />
+        </HorizontalStackLayout>
+        <CollectionView Grid.Row="3" ItemsSource="{Binding Communications}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Communication">
+                    <Frame Padding="8" Margin="0,4">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Direction}" FontAttributes="Bold" FontSize="Small" />
+                            <Label Text="{Binding Note}" />
+                            <Label Text="{Binding RecordedAt, StringFormat='{0:g}'}" FontSize="Small" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

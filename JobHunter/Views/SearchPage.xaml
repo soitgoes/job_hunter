@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JobHunter.Views.SearchPage"
+             x:DataType="viewmodels:SearchViewModel"
+             xmlns:viewmodels="clr-namespace:JobHunter.ViewModels"
+             xmlns:models="clr-namespace:JobHunter.Core.Models;assembly=JobHunter.Core"
+             Title="Search">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="16">
+        <HorizontalStackLayout Grid.Row="0" Spacing="8" Margin="0,0,0,8">
+            <Picker ItemsSource="{Binding ProviderNames}"
+                    SelectedItem="{Binding SelectedProviderName}"
+                    Title="Provider"
+                    WidthRequest="140" />
+            <Entry Text="{Binding SearchQuery}" Placeholder="Search jobs..." WidthRequest="200" />
+            <Button Text="Search" Command="{Binding SearchCommand}" />
+        </HorizontalStackLayout>
+        <Label Grid.Row="1" Text="{Binding ErrorMessage}" TextColor="Red" IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotEmpty}}" />
+        <ActivityIndicator Grid.Row="2" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HorizontalOptions="Center" VerticalOptions="Start" />
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Results}" IsVisible="{Binding IsBusy, Converter={StaticResource InvertedBool}}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ScoredJob">
+                    <Frame Padding="12" Margin="0,4">
+                        <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="*,Auto">
+                            <Label Grid.Row="0" Text="{Binding Job.Title}" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                            <Label Grid.Row="1" Text="{Binding Job.Description}" LineBreakMode="WordWrap" MaxLines="2" FontSize="Small" />
+                            <Label Grid.Row="2" Text="{Binding Score, StringFormat='Score: {0}'}" FontSize="Small" />
+                            <HorizontalStackLayout Grid.Row="3" Spacing="8" Margin="0,8,0,0">
+                                <Button Text="Bookmark" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.BookmarkCommand}" CommandParameter="{Binding .}" />
+                                <Button Text="Apply" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ApplyCommand}" CommandParameter="{Binding .}" IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.HasProfile}" />
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

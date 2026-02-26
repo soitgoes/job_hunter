@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="JobHunter.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:JobHunter.Views"
+    Shell.FlyoutBehavior="Disabled">
+    <TabBar>
+        <Tab Title="Search">
+            <ShellContent Route="Search" ContentTemplate="{DataTemplate views:SearchPage}" />
+        </Tab>
+        <Tab Title="Bookmarks">
+            <ShellContent Route="Bookmarks" ContentTemplate="{DataTemplate views:BookmarksPage}" />
+        </Tab>
+        <Tab Title="Applications">
+            <ShellContent Route="Applications" ContentTemplate="{DataTemplate views:ApplicationsPage}" />
+        </Tab>
+        <Tab Title="Profile">
+            <ShellContent Route="Profile" ContentTemplate="{DataTemplate views:ProfilePage}" />
+        </Tab>
+    </TabBar>
+</Shell>

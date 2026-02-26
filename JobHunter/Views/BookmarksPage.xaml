@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JobHunter.Views.BookmarksPage"
+             x:DataType="viewmodels:BookmarksViewModel"
+             xmlns:viewmodels="clr-namespace:JobHunter.ViewModels"
+             xmlns:models="clr-namespace:JobHunter.Core.Models;assembly=JobHunter.Core"
+             Title="Bookmarks">
+    <Grid RowDefinitions="Auto,*" Padding="16">
+        <ActivityIndicator Grid.Row="0" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HorizontalOptions="Center" />
+        <RefreshView Grid.Row="1" Command="{Binding LoadCommand}" IsRefreshing="{Binding IsBusy}">
+            <CollectionView ItemsSource="{Binding Bookmarks}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Bookmark">
+                        <Frame Padding="12" Margin="0,4">
+                            <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto">
+                                <Label Grid.Row="0" Text="{Binding JobTitle}" FontAttributes="Bold" />
+                                <Label Grid.Row="1" Text="{Binding SavedAt, StringFormat='Saved {0:g}'}" FontSize="Small" />
+                                <HorizontalStackLayout Grid.Row="2" Spacing="8" Margin="0,8,0,0">
+                                    <Button Text="Open URL" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenUrlCommand}" CommandParameter="{Binding JobUrl}" />
+                                    <Button Text="Apply" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ApplyFromBookmarkCommand}" CommandParameter="{Binding .}" IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.HasProfile}" />
+                                    <Button Text="Remove" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RemoveBookmarkCommand}" CommandParameter="{Binding .}" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

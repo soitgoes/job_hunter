@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JobHunter.Views.ProfilePage"
+             x:DataType="viewmodels:ProfileViewModel"
+             xmlns:viewmodels="clr-namespace:JobHunter.ViewModels"
+             Title="Profile">
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="12">
+            <Label Text="Build your profile to enable one-click apply. Optional but recommended." FontAttributes="Italic" />
+            <Label Text="Name" />
+            <Entry Text="{Binding Name}" />
+            <Label Text="Email" />
+            <Entry Text="{Binding Email}" Keyboard="Email" />
+            <Label Text="Phone" />
+            <Entry Text="{Binding Phone}" Keyboard="Telephone" />
+            <Label Text="Location" />
+            <Entry Text="{Binding Location}" />
+            <Label Text="Resume path (file path)" />
+            <Entry Text="{Binding ResumePath}" />
+            <Label Text="Summary" />
+            <Editor Text="{Binding Summary}" HeightRequest="80" />
+            <Label Text="Experience" />
+            <Editor Text="{Binding Experience}" HeightRequest="80" />
+            <Label Text="Education" />
+            <Editor Text="{Binding Education}" HeightRequest="60" />
+            <Label Text="Must-haves (one per line)" />
+            <Editor Text="{Binding MustHavesText}" HeightRequest="80" />
+            <Label Text="Nice-to-haves (one per line)" />
+            <Editor Text="{Binding NiceToHavesText}" HeightRequest="80" />
+            <Button Text="Save Profile" Command="{Binding SaveCommand}" />
+            <Label Text="{Binding StatusMessage}" TextColor="Green" IsVisible="{Binding StatusMessage, Converter={StaticResource StringNotEmpty}}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
