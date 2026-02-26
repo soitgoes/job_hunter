@@ -5,7 +5,7 @@ set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-if dotnet build JobHunter/JobHunter.csproj -t:Run -f net8.0-maccatalyst 2>&1; then
+if dotnet build JobHunter/JobHunter.csproj -t:Run -f net9.0-maccatalyst18.0 -p:ValidateXcodeVersion=false 2>&1; then
   exit 0
 fi
 

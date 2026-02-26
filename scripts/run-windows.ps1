@@ -2,4 +2,4 @@
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 Set-Location $Root
-dotnet run --project JobHunter\JobHunter.csproj -f net8.0-windows10.0.19041.0
+dotnet run --project JobHunter\JobHunter.csproj -f net9.0-windows10.0.19041.0

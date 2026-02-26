@@ -38,14 +38,14 @@ Without the workload you can still build and test the core library: use `JobHunt
 
 3. **Build the app**
    ```bash
-   dotnet build JobHunter/JobHunter.csproj -f net8.0-maccatalyst
+   dotnet build JobHunter/JobHunter.csproj -f net9.0-maccatalyst18.0 -p:ValidateXcodeVersion=false
    ```
 
 4. **Run the app** (builds the .app bundle and launches it)
    ```bash
    ./scripts/run-mac.sh
    ```
-   Or: `dotnet build JobHunter/JobHunter.csproj -t:Run -f net8.0-maccatalyst`
+   Or: `dotnet build JobHunter/JobHunter.csproj -t:Run -f net9.0-maccatalyst18.0 -p:ValidateXcodeVersion=false`
 
 5. **(Optional)** Run tests: `dotnet test JobHunter.Tests/JobHunter.Tests.csproj`  
    **(Optional)** Open job site in browser for Playwright: `./scripts/open-browser.sh`
@@ -66,14 +66,14 @@ Without the workload you can still build and test the core library: use `JobHunt
 
 3. **Build the app**
    ```powershell
-   dotnet build JobHunter\JobHunter.csproj -f net8.0-windows10.0.19041.0
+   dotnet build JobHunter\JobHunter.csproj -f net9.0-windows10.0.19041.0
    ```
 
 4. **Run the app**
    ```powershell
    .\scripts\run-windows.ps1
    ```
-   Or: `dotnet run --project JobHunter\JobHunter.csproj -f net8.0-windows10.0.19041.0`
+   Or: `dotnet run --project JobHunter\JobHunter.csproj -f net9.0-windows10.0.19041.0`
 
 5. **(Optional)** Run tests: `dotnet test JobHunter.Tests\JobHunter.Tests.csproj`  
    **(Optional)** Open job site in browser for Playwright: `.\scripts\open-browser.ps1`
@@ -117,9 +117,10 @@ Build only the MAUI app or a specific platform:
 
 ```bash
 # On macOS, specify the framework to avoid Windows targeting errors:
-dotnet build JobHunter/JobHunter.csproj -f net8.0-maccatalyst
+# Use 18.0 to target macOS 15 (Sequoia); ValidateXcodeVersion=false bypasses the strict Xcode 26.x version check.
+dotnet build JobHunter/JobHunter.csproj -f net9.0-maccatalyst18.0 -p:ValidateXcodeVersion=false
 # On Windows:
-dotnet build JobHunter/JobHunter.csproj -f net8.0-windows10.0.19041.0
+dotnet build JobHunter/JobHunter.csproj -f net9.0-windows10.0.19041.0
 ```
 
 ## Running
@@ -129,13 +130,13 @@ From the repository root:
 **Windows:**
 
 ```bash
-dotnet run --project JobHunter/JobHunter.csproj -f net8.0-windows10.0.19041.0
+dotnet run --project JobHunter/JobHunter.csproj -f net9.0-windows10.0.19041.0
 ```
 
 **macOS:**
 
 ```bash
-dotnet run --project JobHunter/JobHunter.csproj -f net8.0-maccatalyst
+dotnet build JobHunter/JobHunter.csproj -t:Run -f net9.0-maccatalyst18.0 -p:ValidateXcodeVersion=false
 ```
 
 Or after building: run the app from your IDE or the executable in `JobHunter/bin/Debug/<tfm>/` (e.g. `JobHunter.app` on macOS, `.exe` on Windows).
@@ -177,6 +178,15 @@ dotnet test JobHunter.Tests/JobHunter.Tests.csproj --logger "console;verbosity=d
 **"The target Run does not exist" / "ComputeRunArguments does not exist"**  
 The project uses **Microsoft.NET.Sdk** with the MAUI workload; Run is provided by the workload. Install: `dotnet workload install maui`.
 
+**Xcode 26 + macOS 15 (Sequoia)**
+The MAUI 9 workload ships with a MacCatalyst SDK for macOS 26, but you can run on macOS 15 by pinning the target framework to `net9.0-maccatalyst18.0` (iOS 18 = macOS 15 SDK) and bypassing the Xcode version check:
+
+```bash
+dotnet build JobHunter/JobHunter.csproj -f net9.0-maccatalyst18.0 -p:ValidateXcodeVersion=false
+```
+
+The project `TargetFrameworks` on non-Windows is already set to `net9.0-maccatalyst18.0` for this reason. The `run-mac.sh` script also includes `-p:ValidateXcodeVersion=false`.
+
 **"JobHunter.app does not exist" when running on Mac**  
 The Run target tries to open the Mac Catalyst .app bundle; if the bundle was not created during build, run fails. Repair the workload (requires elevated privileges), then build and run again:
 
@@ -186,7 +196,7 @@ sudo dotnet workload repair
 sudo dotnet workload config --update-mode manifests
 ```
 
-Then run again with `./scripts/run-mac.sh` or `dotnet build -t:Run -f net8.0-maccatalyst`.
+Then run again with `./scripts/run-mac.sh` or `dotnet build -t:Run -f net9.0-maccatalyst18.0 -p:ValidateXcodeVersion=false`.
 
 ## Data location
 
